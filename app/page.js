@@ -6,12 +6,12 @@ export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <main className="font-sans min-h-screen flex flex-col bg-white text-black">
+    <main className="font-sans min-h-screen flex flex-col bg-white text-gray-900">
       {/* Header */}
-      <header className="w-full bg-white shadow-md">
+      <header className="w-full bg-white shadow-sm sticky top-0 z-50 border-b border-gray-100">
         <div className="max-w-6xl mx-auto flex items-center justify-between px-6 py-4">
           {/* Logo */}
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-3">
             <Image
               src="/logo.svg"
               alt="Logo"
@@ -19,16 +19,18 @@ export default function Home() {
               height={40}
               className="rounded-full"
             />
-            <span className="text-lg font-bold">Healtyy Recipe Finder</span>
+            <span className="text-lg font-bold tracking-tight">
+              Healthy Recipe Finder
+            </span>
           </div>
 
           {/* Navigation */}
-          <nav className="hidden md:flex gap-8">
+          <nav className="hidden md:flex gap-8 text-sm font-medium">
             {["Home", "About", "Recipes"].map((item) => (
               <a
                 key={item}
                 href={item === "Home" ? "#" : `#${item.toLowerCase()}`}
-                className="hover:text-green-600 transition-colors"
+                className="hover:text-green-600 transition-colors duration-200"
               >
                 {item}
               </a>
@@ -36,7 +38,7 @@ export default function Home() {
           </nav>
 
           {/* CTA */}
-          <button className="hidden md:block px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors hover:cursor-pointer">
+          <button className="hidden md:inline-flex items-center px-5 py-2 bg-green-600 text-white rounded-full hover:bg-green-700 transition-colors duration-200">
             Browse Recipes
           </button>
 
@@ -47,30 +49,32 @@ export default function Home() {
             aria-label="Toggle menu"
           >
             {[...Array(3)].map((_, i) => (
-              <span key={i} className="w-6 h-0.5 bg-black" />
+              <span key={i} className="w-6 h-0.5 bg-gray-800 transition-all" />
             ))}
           </button>
         </div>
       </header>
 
       {/* Hero Section */}
-      <section className="grid place-items-center p-8 sm:p-20 flex-1 text-center">
+      <section className="grid place-items-center px-6 py-24 sm:px-20 text-center bg-gradient-to-b from-white to-green-50">
         <div className="max-w-3xl">
-          <h1 className="text-3xl font-bold mb-4">Healthy meals, zero fuss</h1>
-          <p className="text-lg mb-6">
-            Discover eight quick, whole-food recipes you can cook tonight—no
+          <h1 className="text-4xl sm:text-5xl font-extrabold leading-tight mb-6">
+            Healthy meals, zero fuss
+          </h1>
+          <p className="text-lg text-gray-600 mb-10">
+            Discover eight quick, whole-food recipes you can cook tonight — no
             processed junk, no guesswork.
           </p>
-          <button className="px-6 py-3 bg-green-600 text-white rounded-lg shadow hover:bg-green-700 transition-colors">
-            Start exploring
+          <button className="px-6 py-3 bg-green-600 text-white rounded-full shadow hover:bg-green-700 transition-colors duration-200">
+            Start Exploring
           </button>
         </div>
       </section>
 
       {/* Hero Image */}
-      <section className="relative w-full">
+      <section className="relative w-full py-20">
         {/* Background Pattern */}
-        <div className="absolute inset-0 z-0">
+        <div className="absolute inset-0 z-0 opacity-30">
           <Image
             src="/pattern-squiggle-1.svg"
             alt=""
@@ -79,27 +83,27 @@ export default function Home() {
             layout="responsive"
             quality={100}
             priority
-            className="object-cover -top-1/5"
+            className="object-cover"
           />
         </div>
 
         {/* Main Image */}
-        <div className="relative z-10 grid place-items-center p-8 sm:p-20">
+        <div className="relative z-10 grid place-items-center px-6 sm:px-20">
           <Image
             src="/image-home-hero-large.webp"
             alt="A delicious spread of healthy dishes"
             width={1200}
             height={1000}
-            className="rounded-lg shadow-lg"
+            className="rounded-2xl shadow-2xl"
             priority
           />
         </div>
       </section>
 
       {/* Features */}
-      <section id="about" className="max-w-4xl mx-auto text-center p-8 sm:p-20">
-        <h2 className="text-2xl font-semibold mb-8">What you'll get</h2>
-        <div className="grid sm:grid-cols-3 gap-8">
+      <section id="about" className="max-w-5xl mx-auto text-center px-6 py-24">
+        <h2 className="text-3xl font-semibold mb-12">What you'll get</h2>
+        <div className="grid sm:grid-cols-3 gap-12">
           {[
             {
               icon: "/icon-whole-food-recipes.svg",
@@ -117,25 +121,28 @@ export default function Home() {
               text: "Filter by name or ingredient and jump straight to the recipe you need.",
             },
           ].map(({ icon, title, text }) => (
-            <article key={title}>
+            <article
+              key={title}
+              className="p-8 rounded-xl shadow-sm hover:shadow-lg transition-shadow duration-200 bg-white"
+            >
               <img src={icon} alt={title} className="mx-auto" />
-              <h3 className="text-xl font-medium mt-4">{title}</h3>
-              <p className="mt-2">{text}</p>
+              <h3 className="text-lg font-semibold mt-6 mb-3">{title}</h3>
+              <p className="text-gray-600">{text}</p>
             </article>
           ))}
         </div>
       </section>
 
       {/* About Section */}
-      <section className="flex flex-col md:flex-row items-center max-w-4xl mx-auto p-8 sm:p-20 gap-8">
+      <section className="flex flex-col md:flex-row items-center max-w-5xl mx-auto px-6 py-24 gap-12">
         <div className="flex-1 text-center md:text-left">
-          <h2 className="text-2xl font-semibold mb-8">Built for real life</h2>
-          <p className="mb-6">
+          <h2 className="text-3xl font-semibold mb-6">Built for real life</h2>
+          <p className="mb-5 text-gray-600">
             Cooking shouldn't be complicated. These recipes come in under 30
             minutes of active time, fit busy schedules, and taste good enough to
             repeat.
           </p>
-          <p>
+          <p className="text-gray-600">
             Whether you're new to the kitchen or just need fresh ideas, we've
             got you covered.
           </p>
@@ -146,50 +153,50 @@ export default function Home() {
             alt="A delicious spread of healthy dishes"
             layout="fill"
             objectFit="cover"
-            className="rounded-lg shadow-lg"
+            className="rounded-2xl shadow-xl"
             priority
           />
         </div>
       </section>
 
       {/* Call-to-Action */}
-      <section>
+      <section className="px-6 py-24">
         <div
-          className="max-w-4xl mx-auto p-8 sm:p-20 text-center rounded-xl relative overflow-hidden"
+          className="max-w-4xl mx-auto p-12 sm:p-20 text-center rounded-3xl relative overflow-hidden shadow-lg"
           style={{
             backgroundImage: "url('/image-about-beyond-the-plate-small.webp')",
             backgroundSize: "cover",
             backgroundPosition: "center",
           }}
         >
+          <div className="absolute inset-0 bg-white/80 backdrop-blur-sm z-0"></div>
           <div className="relative z-10">
-            <h2 className="text-2xl font-semibold mb-8">
+            <h2 className="text-3xl font-semibold mb-6">
               Ready to cook smarter?
             </h2>
-            <p className="mb-6">
-              Hit the button, pick a recipe, and get dinner on the table—fast.
+            <p className="mb-10 text-gray-700">
+              Hit the button, pick a recipe, and get dinner on the table — fast.
             </p>
-            <button className="px-6 py-3 bg-green-600 text-white rounded-lg shadow hover:bg-green-700 transition-colors">
+            <button className="px-6 py-3 bg-green-600 text-white rounded-full shadow hover:bg-green-700 transition-colors duration-200">
               Browse Recipes
             </button>
           </div>
-          <div className="absolute inset-0 bg-white/70 z-0"></div>
         </div>
       </section>
 
       {/* Footer */}
-      <footer className="bg-gray-100 py-8">
-        <div className="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between">
-          <p className="text-sm text-gray-600 mb-4 md:mb-0">
+      <footer className="bg-gray-50 py-12 border-t border-gray-100">
+        <div className="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6">
+          <p className="text-sm text-gray-500">
             © 2023 HealthyBites. All rights reserved.
           </p>
-          <div className="flex gap-4">
+          <div className="flex gap-5">
             {["instagram", "bluesky", "tiktok"].map((icon) => (
               <img
                 key={icon}
                 src={`icon-${icon}.svg`}
                 alt={icon}
-                className="h-6 w-6"
+                className="h-6 w-6 hover:opacity-75 transition-opacity duration-200"
               />
             ))}
           </div>
