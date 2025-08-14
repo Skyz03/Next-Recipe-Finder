@@ -6,31 +6,28 @@ export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <main className="font-sans min-h-screen flex flex-col bg-white text-gray-900">
+    <main className="flex min-h-screen flex-col bg-green-50 font-sans text-gray-900">
       {/* Header */}
-      <header className="w-full bg-white shadow-sm sticky top-0 z-50 border-b border-gray-100">
-        <div className="max-w-6xl mx-auto flex items-center justify-between px-6 py-4">
+      <header className="sticky top-0 z-50 w-full border-b border-gray-100 bg-white shadow-sm">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
           {/* Logo */}
           <div className="flex items-center gap-3">
             <Image
               src="/logo.svg"
               alt="Logo"
-              width={40}
+              width={200}
               height={40}
               className="rounded-full"
             />
-            <span className="text-lg font-bold tracking-tight">
-              Healthy Recipe Finder
-            </span>
           </div>
 
           {/* Navigation */}
-          <nav className="hidden md:flex gap-8 text-sm font-medium">
+          <nav className="hidden gap-8 text-sm font-medium md:flex">
             {["Home", "About", "Recipes"].map((item) => (
               <a
                 key={item}
                 href={item === "Home" ? "#" : `#${item.toLowerCase()}`}
-                className="hover:text-green-600 transition-colors duration-200"
+                className="transition-colors duration-200 hover:text-green-600"
               >
                 {item}
               </a>
@@ -38,34 +35,34 @@ export default function Home() {
           </nav>
 
           {/* CTA */}
-          <button className="hidden md:inline-flex items-center px-5 py-2 bg-green-600 text-white rounded-full hover:bg-green-700 transition-colors duration-200">
+          <button className="hidden items-center rounded-md bg-green-900 px-5 py-2 text-white transition-colors duration-200 hover:bg-green-700 md:inline-flex">
             Browse Recipes
           </button>
 
           {/* Mobile Menu Button */}
           <button
-            className="md:hidden flex flex-col gap-1"
+            className="flex flex-col gap-1 md:hidden"
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label="Toggle menu"
           >
             {[...Array(3)].map((_, i) => (
-              <span key={i} className="w-6 h-0.5 bg-gray-800 transition-all" />
+              <span key={i} className="h-0.5 w-6 bg-gray-800 transition-all" />
             ))}
           </button>
         </div>
       </header>
 
       {/* Hero Section */}
-      <section className="grid place-items-center px-6 py-24 sm:px-20 text-center bg-gradient-to-b from-white to-green-50">
-        <div className="max-w-3xl">
-          <h1 className="text-4xl sm:text-5xl font-extrabold leading-tight mb-6">
+      <section className="grid place-items-center bg-gradient-to-b from-white px-6 py-24 text-center sm:px-20">
+        <div className="mx-auto max-w-lg">
+          <h1 className="mb-6 text-4xl leading-tight font-extrabold sm:text-4xl">
             Healthy meals, zero fuss
           </h1>
-          <p className="text-lg text-gray-600 mb-10">
+          <p className="text-md mb-10 text-gray-600">
             Discover eight quick, whole-food recipes you can cook tonight — no
             processed junk, no guesswork.
           </p>
-          <button className="px-6 py-3 bg-green-600 text-white rounded-full shadow hover:bg-green-700 transition-colors duration-200">
+          <button className="rounded-md bg-green-800 px-6 py-3 text-white shadow transition-colors duration-200 hover:bg-green-700">
             Start Exploring
           </button>
         </div>
@@ -101,9 +98,9 @@ export default function Home() {
       </section>
 
       {/* Features */}
-      <section id="about" className="max-w-5xl mx-auto text-center px-6 py-24">
-        <h2 className="text-3xl font-semibold mb-12">What you'll get</h2>
-        <div className="grid sm:grid-cols-3 gap-12">
+      <section id="about" className="mx-auto max-w-5xl px-6 py-24 text-center">
+        <h2 className="mb-12 text-3xl font-semibold">What you'll get</h2>
+        <div className="grid gap-12 sm:grid-cols-3">
           {[
             {
               icon: "/icon-whole-food-recipes.svg",
@@ -123,10 +120,10 @@ export default function Home() {
           ].map(({ icon, title, text }) => (
             <article
               key={title}
-              className="p-8 rounded-xl shadow-sm hover:shadow-lg transition-shadow duration-200 bg-white"
+              className="rounded-xl bg-white p-8 shadow-sm transition-shadow duration-200 hover:shadow-lg"
             >
               <img src={icon} alt={title} className="mx-auto" />
-              <h3 className="text-lg font-semibold mt-6 mb-3">{title}</h3>
+              <h3 className="mt-6 mb-3 text-lg font-semibold">{title}</h3>
               <p className="text-gray-600">{text}</p>
             </article>
           ))}
@@ -134,9 +131,9 @@ export default function Home() {
       </section>
 
       {/* About Section */}
-      <section className="flex flex-col md:flex-row items-center max-w-5xl mx-auto px-6 py-24 gap-12">
+      <section className="mx-auto flex max-w-5xl flex-col items-center gap-12 px-6 py-24 md:flex-row">
         <div className="flex-1 text-center md:text-left">
-          <h2 className="text-3xl font-semibold mb-6">Built for real life</h2>
+          <h2 className="mb-6 text-3xl font-semibold">Built for real life</h2>
           <p className="mb-5 text-gray-600">
             Cooking shouldn't be complicated. These recipes come in under 30
             minutes of active time, fit busy schedules, and taste good enough to
@@ -147,7 +144,7 @@ export default function Home() {
             got you covered.
           </p>
         </div>
-        <div className="flex-1 relative w-full h-64 md:h-80">
+        <div className="relative h-64 w-full flex-1 md:h-80">
           <Image
             src="/image-home-hero-small.webp"
             alt="A delicious spread of healthy dishes"
@@ -162,22 +159,22 @@ export default function Home() {
       {/* Call-to-Action */}
       <section className="px-6 py-24">
         <div
-          className="max-w-4xl mx-auto p-12 sm:p-20 text-center rounded-3xl relative overflow-hidden shadow-lg"
+          className="relative mx-auto max-w-4xl overflow-hidden rounded-3xl p-12 text-center shadow-lg sm:p-20"
           style={{
             backgroundImage: "url('/image-about-beyond-the-plate-small.webp')",
             backgroundSize: "cover",
             backgroundPosition: "center",
           }}
         >
-          <div className="absolute inset-0 bg-white/80 backdrop-blur-sm z-0"></div>
+          <div className="absolute inset-0 z-0 bg-white/80 backdrop-blur-sm"></div>
           <div className="relative z-10">
-            <h2 className="text-3xl font-semibold mb-6">
+            <h2 className="mb-6 text-3xl font-semibold">
               Ready to cook smarter?
             </h2>
             <p className="mb-10 text-gray-700">
               Hit the button, pick a recipe, and get dinner on the table — fast.
             </p>
-            <button className="px-6 py-3 bg-green-600 text-white rounded-full shadow hover:bg-green-700 transition-colors duration-200">
+            <button className="rounded-full bg-green-600 px-6 py-3 text-white shadow transition-colors duration-200 hover:bg-green-700">
               Browse Recipes
             </button>
           </div>
@@ -185,8 +182,8 @@ export default function Home() {
       </section>
 
       {/* Footer */}
-      <footer className="bg-gray-50 py-12 border-t border-gray-100">
-        <div className="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6">
+      <footer className="border-t border-gray-100 bg-gray-50 py-12">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-6 md:flex-row">
           <p className="text-sm text-gray-500">
             © 2023 HealthyBites. All rights reserved.
           </p>
@@ -196,7 +193,7 @@ export default function Home() {
                 key={icon}
                 src={`icon-${icon}.svg`}
                 alt={icon}
-                className="h-6 w-6 hover:opacity-75 transition-opacity duration-200"
+                className="h-6 w-6 transition-opacity duration-200 hover:opacity-75"
               />
             ))}
           </div>
