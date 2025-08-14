@@ -39,23 +39,28 @@ export default function Home() {
             Browse Recipes
           </button>
 
-          {/* Mobile Menu Button */}
-          <button
-            className="flex flex-col gap-1 md:hidden"
-            onClick={() => setMenuOpen(!menuOpen)}
-            aria-label="Toggle menu"
-          >
-            {[...Array(3)].map((_, i) => (
-              <span key={i} className="h-0.5 w-6 bg-gray-800 transition-all" />
-            ))}
-          </button>
+          <div className="flex items-center rounded-sm bg-gray-200 p-2">
+            {/* Mobile Menu Button */}
+            <button
+              className="flex flex-col gap-1 md:hidden"
+              onClick={() => setMenuOpen(!menuOpen)}
+              aria-label="Toggle menu"
+            >
+              {[...Array(3)].map((_, i) => (
+                <span
+                  key={i}
+                  className="h-0.5 w-6 bg-gray-800 transition-all"
+                />
+              ))}
+            </button>
+          </div>
         </div>
       </header>
 
       {/* Hero Section */}
-      <section className="grid place-items-center bg-gradient-to-b from-white px-6 py-24 text-center sm:px-20">
+      <section className="grid place-items-center bg-gradient-to-b from-white px-6 py-14 text-left sm:px-20 sm:text-center">
         <div className="mx-auto max-w-lg">
-          <h1 className="mb-6 text-4xl leading-tight font-extrabold sm:text-4xl">
+          <h1 className="mb-6 text-[2.8rem] leading-tight font-extrabold text-green-900 sm:text-4xl">
             Healthy meals, zero fuss
           </h1>
           <p className="text-md mb-10 text-gray-600">
@@ -69,9 +74,9 @@ export default function Home() {
       </section>
 
       {/* Hero Image */}
-      <section className="relative w-full py-20">
+      <section className="relative w-full px-6">
         {/* Background Pattern */}
-        <div className="absolute inset-0 z-0 opacity-30">
+        <div className="absolute inset-0 -top-7 z-0 opacity-100">
           <Image
             src="/pattern-squiggle-1.svg"
             alt=""
@@ -85,7 +90,7 @@ export default function Home() {
         </div>
 
         {/* Main Image */}
-        <div className="relative z-10 grid place-items-center px-6 sm:px-20">
+        <div className="relative z-10 grid place-items-center rounded-2xl border-4 border-white sm:px-20">
           <Image
             src="/image-home-hero-large.webp"
             alt="A delicious spread of healthy dishes"
@@ -98,8 +103,8 @@ export default function Home() {
       </section>
 
       {/* Features */}
-      <section id="about" className="mx-auto max-w-5xl px-6 py-24 text-center">
-        <h2 className="mb-12 text-3xl font-semibold">What you'll get</h2>
+      <section id="about" className="mx-auto max-w-5xl px-6 py-24">
+        <h2 className="mb-12 text-4xl font-semibold">What you'll get</h2>
         <div className="grid gap-12 sm:grid-cols-3">
           {[
             {
@@ -120,11 +125,17 @@ export default function Home() {
           ].map(({ icon, title, text }) => (
             <article
               key={title}
-              className="rounded-xl bg-white p-8 shadow-sm transition-shadow duration-200 hover:shadow-lg"
+              className="rounded-xl transition-shadow duration-200 hover:shadow-lg"
             >
-              <img src={icon} alt={title} className="mx-auto" />
-              <h3 className="mt-6 mb-3 text-lg font-semibold">{title}</h3>
-              <p className="text-gray-600">{text}</p>
+              <img
+                src={icon}
+                alt={title}
+                className="rounded-2xl border border-gray-100 bg-white p-4 text-center"
+              />
+              <h3 className="mt-6 mb-3 text-3xl font-semibold text-green-900">
+                {title}
+              </h3>
+              <p className="text-lg text-green-700">{text}</p>
             </article>
           ))}
         </div>
