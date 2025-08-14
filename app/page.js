@@ -1,42 +1,71 @@
 "use client";
 import Image from "next/image";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  // Close mobile menu when window is resized to desktop
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth >= 768) {
+        setMenuOpen(false);
+      }
+    };
+
+    // Track scroll position for header shadow
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 10);
+    };
+
+    window.addEventListener("resize", handleResize);
+    window.addEventListener("scroll", handleScroll);
+
+    return () => {
+      window.removeEventListener("resize", handleResize);
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
 
   return (
     <main className="flex min-h-screen flex-col bg-green-50 text-green-900">
       {/* Header */}
-      <header className="sticky top-0 z-50 w-full border-b border-gray-100 bg-white shadow-sm">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-          <div className="flex items-center gap-3">
+      <header
+        className={`sticky top-0 z-50 w-full border-b border-gray-100 bg-white transition-shadow duration-300 ${
+          isScrolled ? "shadow-md" : "shadow-sm"
+        }`}
+      >
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6 sm:py-4">
+          <div className="flex items-center gap-2">
             <Image
               src="/logo.svg"
               alt="Logo"
-              width={200}
-              height={40}
+              width={140}
+              height={28}
               className="rounded-full"
             />
           </div>
 
+          {/* Desktop Navigation */}
           <nav className="hidden gap-8 text-lg font-medium md:flex">
             {["Home", "About", "Recipes"].map((item) => (
               <a
                 key={item}
                 href={item === "Home" ? "#" : `#${item.toLowerCase()}`}
-                className="transition-colors duration-200 hover:text-green-600"
+                className="font-semibold text-green-900 transition-colors duration-200 hover:text-green-600"
               >
                 {item}
               </a>
             ))}
           </nav>
 
-          <button className="hidden items-center rounded-md bg-green-800 px-5 py-2 text-lg text-white shadow hover:bg-green-700 md:inline-flex">
+          <button className="hidden items-center rounded-md bg-green-800 px-6 py-3 text-lg font-semibold text-white shadow hover:bg-green-700 md:inline-flex">
             Browse Recipes
           </button>
 
-          <div className="flex items-center rounded-sm bg-gray-200 p-2 md:hidden">
+          {/* Mobile Menu Button */}
+          <div className="rounded-sm bg-gray-200 p-1.5 md:hidden">
             <button
               className="flex flex-col gap-1"
               onClick={() => setMenuOpen(!menuOpen)}
@@ -45,33 +74,62 @@ export default function Home() {
               {[...Array(3)].map((_, i) => (
                 <span
                   key={i}
-                  className="h-0.5 w-6 bg-green-900 transition-all"
+                  className={`h-0.5 w-5 bg-green-900 transition-all ${
+                    menuOpen && i === 1 ? "opacity-0" : ""
+                  }`}
                 />
               ))}
             </button>
           </div>
         </div>
+
+        {/* Mobile Navigation Panel */}
+        {menuOpen && (
+          <div className="absolute top-full left-0 w-full bg-white shadow-lg md:hidden">
+            <nav className="flex flex-col gap-2 p-6">
+              {["Home", "About", "Recipes"].map((item) => (
+                <a
+                  key={item}
+                  href={item === "Home" ? "#" : `#${item.toLowerCase()}`}
+                  className="rounded-lg px-4 py-3 text-xl font-semibold text-green-900 transition-colors hover:bg-green-50"
+                  onClick={() => setMenuOpen(false)}
+                >
+                  {item}
+                </a>
+              ))}
+              <button className="mt-4 flex items-center justify-center rounded-md bg-green-800 px-6 py-3 text-lg font-semibold text-white shadow hover:bg-green-700">
+                Browse Recipes
+              </button>
+            </nav>
+          </div>
+        )}
       </header>
 
-      {/* Hero Section */}
-      <section className="grid place-items-start bg-gradient-to-b from-white px-6 py-14 sm:px-20 sm:text-center">
+      {/* Hero Section - Fixed gradient direction */}
+      <section
+        className="grid place-items-start px-4 py-12 sm:px-20 sm:py-16 sm:text-center"
+        style={{
+          background:
+            "linear-gradient(to bottom, rgba(22, 163, 74, 0.15), rgba(255, 255, 255, 1))",
+        }}
+      >
         <div className="mx-auto max-w-lg text-left sm:text-center">
-          <h1 className="mb-6 text-[2.8rem] leading-tight font-extrabold text-green-900 sm:text-4xl">
+          <h1 className="mb-4 text-3xl leading-tight font-extrabold text-green-900 sm:mb-6 sm:text-4xl">
             Healthy meals, zero fuss
           </h1>
-          <p className="mb-10 text-lg text-green-900/80">
+          <p className="mb-6 text-lg text-green-900 sm:mb-10 sm:text-xl">
             Discover eight quick, whole-food recipes you can cook tonight — no
             processed junk, no guesswork.
           </p>
-          <button className="rounded-md bg-green-800 px-6 py-3 text-lg text-white shadow hover:bg-green-700">
+          <button className="rounded-md bg-green-800 px-5 py-3 text-lg font-semibold text-white shadow hover:bg-green-700 sm:px-6 sm:text-xl">
             Start Exploring
           </button>
         </div>
       </section>
 
       {/* Hero Image */}
-      <section className="relative w-full px-6">
-        <div className="absolute inset-0 -top-7 z-0 opacity-100">
+      <section className="relative w-full px-4 py-8 sm:px-6 sm:py-12">
+        <div className="absolute inset-0 -top-4 z-0 opacity-100 sm:-top-7">
           <Image
             src="/pattern-squiggle-1.svg"
             alt=""
@@ -83,27 +141,27 @@ export default function Home() {
             className="object-cover"
           />
         </div>
-        <div className="relative z-10 grid place-items-center rounded-2xl border-4 border-white sm:px-20">
+        <div className="relative z-10 grid place-items-center rounded-2xl border-4 border-white">
           <Image
             src="/image-home-hero-large.webp"
             alt="A delicious spread of healthy dishes"
             width={1200}
             height={1000}
-            className="rounded-2xl shadow-2xl"
+            className="rounded-2xl shadow-xl sm:shadow-2xl"
             priority
           />
         </div>
       </section>
 
-      {/* Features */}
+      {/* Features - Darker text */}
       <section
         id="about"
-        className="mx-auto max-w-5xl px-6 py-24 text-left sm:text-center"
+        className="mx-auto max-w-5xl px-4 py-12 text-left sm:px-6 sm:py-16 sm:text-center"
       >
-        <h2 className="mb-12 text-4xl font-extrabold text-green-900">
+        <h2 className="mb-8 text-3xl font-extrabold text-green-900 sm:mb-12 sm:text-4xl">
           What you'll get
         </h2>
-        <div className="grid gap-12 sm:grid-cols-3">
+        <div className="grid gap-8 sm:grid-cols-3 sm:gap-12">
           {[
             {
               icon: "/icon-whole-food-recipes.svg",
@@ -123,54 +181,54 @@ export default function Home() {
           ].map(({ icon, title, text }) => (
             <article
               key={title}
-              className="rounded-xl border border-gray-100 bg-green-50 p-6 transition-shadow hover:shadow-lg"
+              className="rounded-xl border border-gray-100 bg-white p-6 shadow-sm transition-shadow hover:shadow-lg sm:p-8"
             >
               <img
                 src={icon}
                 alt={title}
-                className="rounded-2xl bg-white p-4"
+                className="h-14 w-14 rounded-2xl bg-white p-3 sm:h-16 sm:w-16"
               />
-              <h3 className="mt-6 mb-3 text-2xl font-semibold text-green-900">
+              <h3 className="mt-4 mb-2 text-xl font-semibold text-green-900 sm:mt-6 sm:mb-3 sm:text-2xl">
                 {title}
               </h3>
-              <p className="text-lg text-green-900/80">{text}</p>
+              <p className="text-lg text-green-900 sm:text-xl">{text}</p>
             </article>
           ))}
         </div>
       </section>
 
-      {/* About Section */}
-      <section className="mx-auto flex max-w-5xl flex-col items-start gap-12 px-6 py-24 text-left md:flex-row">
+      {/* About Section - Larger fonts */}
+      <section className="mx-auto flex max-w-5xl flex-col items-start gap-8 px-4 py-12 text-left sm:px-6 sm:py-16 md:flex-row md:gap-12">
         <div className="flex-1">
-          <h2 className="mb-6 text-4xl font-extrabold text-green-900">
+          <h2 className="mb-4 text-3xl font-extrabold text-green-900 sm:mb-6 sm:text-4xl">
             Built for real life
           </h2>
-          <p className="mb-5 text-lg text-green-900/80">
+          <p className="mb-3 text-lg text-green-900 sm:mb-5 sm:text-xl">
             Cooking shouldn't be complicated. These recipes come in under 30
             minutes of active time, fit busy schedules, and taste good enough to
             repeat.
           </p>
-          <p className="text-lg text-green-900/80">
+          <p className="text-lg text-green-900 sm:text-xl">
             Whether you're new to the kitchen or just need fresh ideas, we've
             got you covered.
           </p>
         </div>
-        <div className="relative h-64 w-full flex-1 md:h-80">
+        <div className="relative h-56 w-full flex-1 sm:h-64 md:h-80">
           <Image
             src="/image-home-hero-small.webp"
             alt="A delicious spread of healthy dishes"
             layout="fill"
             objectFit="cover"
-            className="rounded-2xl shadow-xl"
+            className="rounded-2xl shadow-lg sm:shadow-xl"
             priority
           />
         </div>
       </section>
 
       {/* Call-to-Action */}
-      <section className="px-6 py-24 text-left sm:text-center">
+      <section className="px-4 py-12 text-left sm:py-16 sm:text-center">
         <div
-          className="relative mx-auto max-w-4xl overflow-hidden rounded-3xl p-12 shadow-lg sm:p-20"
+          className="relative mx-auto max-w-4xl overflow-hidden rounded-3xl p-8 shadow-lg sm:p-12"
           style={{
             backgroundImage: "url('/image-about-beyond-the-plate-small.webp')",
             backgroundSize: "cover",
@@ -179,13 +237,13 @@ export default function Home() {
         >
           <div className="absolute inset-0 z-0 bg-white/80 backdrop-blur-sm"></div>
           <div className="relative z-10">
-            <h2 className="mb-6 text-4xl font-extrabold text-green-900">
+            <h2 className="mb-4 text-3xl font-extrabold text-green-900 sm:mb-6 sm:text-4xl">
               Ready to cook smarter?
             </h2>
-            <p className="mb-10 text-lg text-green-900/80">
+            <p className="mb-6 text-lg text-green-900 sm:mb-10 sm:text-xl">
               Hit the button, pick a recipe, and get dinner on the table — fast.
             </p>
-            <button className="rounded-full bg-green-800 px-6 py-3 text-lg text-white shadow hover:bg-green-700">
+            <button className="rounded-full bg-green-800 px-6 py-3 text-lg font-semibold text-white shadow hover:bg-green-700 sm:text-xl">
               Browse Recipes
             </button>
           </div>
@@ -193,22 +251,21 @@ export default function Home() {
       </section>
 
       {/* Footer */}
-      <footer className="border-t border-gray-100 bg-white py-12 text-center md:text-left">
-        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-6 md:flex-row">
-          <p className="text-sm text-green-900">
-            © 2023 HealthyBites. All rights reserved.
-          </p>
-          <p className="text-sm text-green-900">Made with ❤️ and 🥑</p>
-          <div className="flex gap-5">
+      <footer className="border-t border-gray-100 py-6 text-center md:text-left">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 sm:flex-row sm:px-6">
+          <div className="flex gap-4">
             {["instagram", "bluesky", "tiktok"].map((icon) => (
               <img
                 key={icon}
                 src={`icon-${icon}.svg`}
                 alt={icon}
-                className="h-6 w-6 transition-opacity duration-200 hover:opacity-75"
+                className="h-6 w-6 transition-opacity duration-200 hover:opacity-75 sm:h-7 sm:w-7"
               />
             ))}
           </div>
+          <p className="text-base font-medium text-green-900">
+            Made with ❤️ and 🥑
+          </p>
         </div>
       </footer>
     </main>
