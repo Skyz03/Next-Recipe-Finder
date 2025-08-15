@@ -24,13 +24,13 @@ export default function RecipesPage() {
   });
 
   return (
-    <main className="p-4">
+    <main className="flex min-h-screen flex-col bg-green-50 p-6 text-green-900">
       {/* Hero */}
-      <section className="mb-6">
-        <h1 className="text-2xl font-bold">
+      <section className="mb-8">
+        <h1 className="mb-2 text-3xl font-extrabold text-green-900">
           Explore our simple, healthy recipes
         </h1>
-        <p className="mt-2 text-gray-700">
+        <p className="text-lg text-green-900">
           Discover quick, whole-food dishes that fit real-life schedules and
           taste amazing. Use the search bar and filters to find the perfect
           recipe.
@@ -38,19 +38,19 @@ export default function RecipesPage() {
       </section>
 
       {/* Search + Filters */}
-      <section className="my-6 flex flex-col gap-4 sm:flex-row">
+      <section className="mb-8 flex flex-col gap-4 sm:flex-row">
         <input
           type="text"
           placeholder="Search recipes by name or ingredient"
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
-          className="flex-1 rounded border px-3 py-2"
+          className="flex-1 rounded-md border border-gray-100 px-3 py-2 shadow-sm focus:border-green-600 focus:ring-2 focus:ring-green-600 focus:outline-none"
         />
 
         <select
           value={maxPrepTime}
           onChange={(e) => setMaxPrepTime(e.target.value)}
-          className="w-44 rounded border px-3 py-2"
+          className="w-44 rounded-md border border-gray-100 px-3 py-2 shadow-sm focus:border-green-600 focus:ring-2 focus:ring-green-600 focus:outline-none"
         >
           <option value="">Max prep time</option>
           <option value="1">1 min</option>
@@ -63,7 +63,7 @@ export default function RecipesPage() {
         <select
           value={maxCookTime}
           onChange={(e) => setMaxCookTime(e.target.value)}
-          className="w-44 rounded border px-3 py-2"
+          className="w-44 rounded-md border border-gray-100 px-3 py-2 shadow-sm focus:border-green-600 focus:ring-2 focus:ring-green-600 focus:outline-none"
         >
           <option value="">Max cook time</option>
           <option value="10">10 min</option>
@@ -77,7 +77,10 @@ export default function RecipesPage() {
         {filteredRecipes.length > 0 ? (
           <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {filteredRecipes.map((recipe) => (
-              <li key={recipe.id} className="overflow-hidden rounded-lg border">
+              <li
+                key={recipe.id}
+                className="overflow-hidden rounded-xl border border-gray-100 bg-white shadow-sm transition hover:shadow-lg"
+              >
                 <Link href={`/recipe/${recipe.slug}`}>
                   <Image
                     src={recipe.image.small.replace("./", "/")}
@@ -87,9 +90,13 @@ export default function RecipesPage() {
                     className="h-48 w-full object-cover"
                   />
                   <div className="p-4">
-                    <h2 className="text-lg font-semibold">{recipe.title}</h2>
-                    <p className="text-sm text-gray-600">{recipe.overview}</p>
-                    <p className="mt-2 text-sm text-gray-500">
+                    <h2 className="text-lg font-semibold text-green-900">
+                      {recipe.title}
+                    </h2>
+                    <p className="text-sm text-green-900/80">
+                      {recipe.overview}
+                    </p>
+                    <p className="mt-2 text-sm text-green-900/60">
                       Prep: {recipe.prepMinutes} min | Cook:{" "}
                       {recipe.cookMinutes} min
                     </p>
@@ -99,7 +106,7 @@ export default function RecipesPage() {
             ))}
           </ul>
         ) : (
-          <p className="text-gray-600">No recipes match your filters.</p>
+          <p className="text-green-900/70">No recipes match your filters.</p>
         )}
       </section>
     </main>

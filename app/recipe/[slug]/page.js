@@ -7,9 +7,26 @@ export default function RecipeDetail({ params }) {
 
   if (!recipe) {
     return (
-      <main className="p-4">
-        <p>Recipe not found.</p>
-        <Link href="/recipes" className="text-blue-500 underline">
+      <main
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          minHeight: "100vh",
+          backgroundColor: "#f0fdf4",
+          color: "#14532d",
+          fontFamily: "Inter, system-ui, sans-serif",
+          padding: "1rem",
+        }}
+      >
+        <p style={{ fontSize: "1rem" }}>Recipe not found.</p>
+        <Link
+          href="/recipes"
+          style={{
+            color: "#16a34a",
+            textDecoration: "underline",
+            fontWeight: 500,
+          }}
+        >
           Back to recipes
         </Link>
       </main>
@@ -17,10 +34,26 @@ export default function RecipeDetail({ params }) {
   }
 
   return (
-    <main className="p-4">
+    <main
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        minHeight: "100vh",
+        backgroundColor: "#f0fdf4",
+        color: "#14532d",
+        fontFamily: "Inter, system-ui, sans-serif",
+        padding: "1rem",
+      }}
+    >
       <Link
         href="/recipes"
-        className="mb-4 inline-block text-blue-500 underline"
+        style={{
+          marginBottom: "1rem",
+          display: "inline-block",
+          color: "#16a34a",
+          textDecoration: "underline",
+          fontWeight: 500,
+        }}
       >
         ← Back to recipes
       </Link>
@@ -30,30 +63,99 @@ export default function RecipeDetail({ params }) {
         alt={recipe.title}
         width={800}
         height={500}
-        className="mb-6 h-64 w-full rounded-lg object-cover"
+        style={{
+          marginBottom: "1.5rem",
+          height: "16rem",
+          width: "100%",
+          objectFit: "cover",
+          borderRadius: "0.5rem",
+          boxShadow:
+            "0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06)",
+        }}
       />
 
-      <h1 className="mb-2 text-3xl font-bold">{recipe.title}</h1>
-      <p className="mb-4 text-gray-600">{recipe.overview}</p>
-      <p className="mb-6 text-sm text-gray-500">
+      <h1
+        style={{
+          marginBottom: "0.5rem",
+          fontSize: "1.875rem",
+          fontWeight: 800,
+          color: "#14532d",
+        }}
+      >
+        {recipe.title}
+      </h1>
+      <p
+        style={{
+          marginBottom: "1rem",
+          fontSize: "1rem",
+          color: "#4b5563", // text-gray-600 equivalent
+        }}
+      >
+        {recipe.overview}
+      </p>
+      <p
+        style={{
+          marginBottom: "1.5rem",
+          fontSize: "0.875rem",
+          color: "#6b7280", // text-gray-500 equivalent
+        }}
+      >
         Servings: {recipe.servings} | Prep: {recipe.prepMinutes} min | Cook:{" "}
         {recipe.cookMinutes} min
       </p>
 
-      <section className="mb-6">
-        <h2 className="mb-2 text-xl font-semibold">Ingredients</h2>
-        <ul className="list-disc space-y-1 pl-5">
+      <section style={{ marginBottom: "1.5rem" }}>
+        <h2
+          style={{
+            marginBottom: "0.5rem",
+            fontSize: "1.25rem",
+            fontWeight: 600,
+            color: "#14532d",
+          }}
+        >
+          Ingredients
+        </h2>
+        <ul
+          style={{
+            listStyleType: "disc",
+            paddingLeft: "1.25rem",
+            display: "flex",
+            flexDirection: "column",
+            gap: "0.25rem",
+          }}
+        >
           {recipe.ingredients.map((item, index) => (
-            <li key={index}>{item}</li>
+            <li key={index} style={{ fontSize: "1rem" }}>
+              {item}
+            </li>
           ))}
         </ul>
       </section>
 
       <section>
-        <h2 className="mb-2 text-xl font-semibold">Instructions</h2>
-        <ol className="list-decimal space-y-2 pl-5">
+        <h2
+          style={{
+            marginBottom: "0.5rem",
+            fontSize: "1.25rem",
+            fontWeight: 600,
+            color: "#14532d",
+          }}
+        >
+          Instructions
+        </h2>
+        <ol
+          style={{
+            listStyleType: "decimal",
+            paddingLeft: "1.25rem",
+            display: "flex",
+            flexDirection: "column",
+            gap: "0.5rem",
+          }}
+        >
           {recipe.instructions.map((step, index) => (
-            <li key={index}>{step}</li>
+            <li key={index} style={{ fontSize: "1rem" }}>
+              {step}
+            </li>
           ))}
         </ol>
       </section>
