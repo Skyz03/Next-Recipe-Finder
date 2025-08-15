@@ -7,26 +7,9 @@ export default function RecipeDetail({ params }) {
 
   if (!recipe) {
     return (
-      <main
-        style={{
-          display: "flex",
-          flexDirection: "column",
-          minHeight: "100vh",
-          backgroundColor: "#f0fdf4",
-          color: "#14532d",
-          fontFamily: "Inter, system-ui, sans-serif",
-          padding: "1rem",
-        }}
-      >
-        <p style={{ fontSize: "1rem" }}>Recipe not found.</p>
-        <Link
-          href="/recipes"
-          style={{
-            color: "#16a34a",
-            textDecoration: "underline",
-            fontWeight: 500,
-          }}
-        >
+      <main className="mx-auto flex min-h-screen w-full flex-col bg-white p-4 text-gray-800">
+        <p className="mb-2 text-sm">Recipe not found.</p>
+        <Link href="/recipes" className="font-medium text-teal-600 underline">
           Back to recipes
         </Link>
       </main>
@@ -34,126 +17,70 @@ export default function RecipeDetail({ params }) {
   }
 
   return (
-    <main
-      style={{
-        display: "flex",
-        flexDirection: "column",
-        minHeight: "100vh",
-        backgroundColor: "#f0fdf4",
-        color: "#14532d",
-        fontFamily: "Inter, system-ui, sans-serif",
-        padding: "1rem",
-      }}
-    >
-      <Link
-        href="/recipes"
-        style={{
-          marginBottom: "1rem",
-          display: "inline-block",
-          color: "#16a34a",
-          textDecoration: "underline",
-          fontWeight: 500,
-        }}
-      >
-        ← Back to recipes
-      </Link>
+    <main className="mx-auto flex min-h-screen w-full max-w-md flex-col bg-white">
+      {/* Breadcrumb */}
+      <div className="px-4 py-2 text-xs text-gray-500">
+        <Link href="/recipes" className="text-teal-600 underline">
+          ← Back to recipes
+        </Link>
+      </div>
 
-      <Image
-        src={recipe.image.large.replace("./", "/")}
-        alt={recipe.title}
-        width={800}
-        height={500}
-        style={{
-          marginBottom: "1.5rem",
-          height: "16rem",
-          width: "100%",
-          objectFit: "cover",
-          borderRadius: "0.5rem",
-          boxShadow:
-            "0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06)",
-        }}
-      />
+      {/* Main image */}
+      <div className="w-full px-4 pt-4 pb-2">
+        <Image
+          src={recipe.image.large.replace("./", "/")}
+          alt={recipe.title}
+          width={800}
+          height={500}
+          className="aspect-square w-full rounded-xl object-cover shadow-md"
+        />
+      </div>
 
-      <h1
-        style={{
-          marginBottom: "0.5rem",
-          fontSize: "1.875rem",
-          fontWeight: 800,
-          color: "#14532d",
-        }}
-      >
+      {/* Title & Description */}
+      <h1 className="mt-2 mb-1 px-4 text-2xl font-bold text-gray-800">
         {recipe.title}
       </h1>
-      <p
-        style={{
-          marginBottom: "1rem",
-          fontSize: "1rem",
-          color: "#4b5563", // text-gray-600 equivalent
-        }}
-      >
-        {recipe.overview}
-      </p>
-      <p
-        style={{
-          marginBottom: "1.5rem",
-          fontSize: "0.875rem",
-          color: "#6b7280", // text-gray-500 equivalent
-        }}
-      >
-        Servings: {recipe.servings} | Prep: {recipe.prepMinutes} min | Cook:{" "}
-        {recipe.cookMinutes} min
-      </p>
+      <p className="mb-4 px-4 text-sm text-gray-600">{recipe.overview}</p>
 
-      <section style={{ marginBottom: "1.5rem" }}>
-        <h2
-          style={{
-            marginBottom: "0.5rem",
-            fontSize: "1.25rem",
-            fontWeight: 600,
-            color: "#14532d",
-          }}
-        >
+      {/* Badges */}
+      <div className="mb-3 flex items-center space-x-2 px-4 text-xs">
+        <span className="flex items-center space-x-1 rounded-full bg-gray-100 px-2 py-1 text-gray-700">
+          <span>Servings:</span> {recipe.servings}
+        </span>
+        <span className="flex items-center space-x-1 rounded-full bg-gray-100 px-2 py-1 text-gray-700">
+          <span>Prep:</span> {recipe.prepMinutes} min
+        </span>
+        <span className="flex items-center space-x-1 rounded-full bg-gray-100 px-2 py-1 text-gray-700">
+          <span>Cook:</span> {recipe.cookMinutes} min
+        </span>
+      </div>
+
+      <hr className="my-4 border-t" />
+
+      {/* Ingredients */}
+      <section>
+        <h2 className="mt-4 mb-2 px-4 text-xl font-semibold text-gray-800">
           Ingredients
         </h2>
-        <ul
-          style={{
-            listStyleType: "disc",
-            paddingLeft: "1.25rem",
-            display: "flex",
-            flexDirection: "column",
-            gap: "0.25rem",
-          }}
-        >
+        <ul className="mb-2 list-outside list-disc px-6 text-sm text-gray-700">
           {recipe.ingredients.map((item, index) => (
-            <li key={index} style={{ fontSize: "1rem" }}>
+            <li key={index} className="mb-1">
               {item}
             </li>
           ))}
         </ul>
       </section>
 
-      <section>
-        <h2
-          style={{
-            marginBottom: "0.5rem",
-            fontSize: "1.25rem",
-            fontWeight: 600,
-            color: "#14532d",
-          }}
-        >
+      <hr className="my-4 border-t" />
+
+      {/* Instructions */}
+      <section className="px-4">
+        <h2 className="mt-4 mb-2 text-xl font-semibold text-gray-800">
           Instructions
         </h2>
-        <ol
-          style={{
-            listStyleType: "decimal",
-            paddingLeft: "1.25rem",
-            display: "flex",
-            flexDirection: "column",
-            gap: "0.5rem",
-          }}
-        >
+        <ol className="list-inside list-decimal text-sm text-gray-700">
           {recipe.instructions.map((step, index) => (
-            <li key={index} style={{ fontSize: "1rem" }}>
+            <li key={index} className="mb-1">
               {step}
             </li>
           ))}
