@@ -2,6 +2,7 @@
 import { useState } from "react";
 import recipesData from "../../data.json";
 import Image from "next/image";
+import Link from "next/link";
 
 export default function RecipesPage() {
   const [searchTerm, setSearchTerm] = useState("");
@@ -77,21 +78,23 @@ export default function RecipesPage() {
           <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {filteredRecipes.map((recipe) => (
               <li key={recipe.id} className="overflow-hidden rounded-lg border">
-                <Image
-                  src={recipe.image.small.replace("./", "/")}
-                  alt={recipe.title}
-                  width={400}
-                  height={300}
-                  className="h-48 w-full object-cover"
-                />
-                <div className="p-4">
-                  <h2 className="text-lg font-semibold">{recipe.title}</h2>
-                  <p className="text-sm text-gray-600">{recipe.overview}</p>
-                  <p className="mt-2 text-sm text-gray-500">
-                    Prep: {recipe.prepMinutes} min | Cook: {recipe.cookMinutes}{" "}
-                    min
-                  </p>
-                </div>
+                <Link href={`/recipe/${recipe.slug}`}>
+                  <Image
+                    src={recipe.image.small.replace("./", "/")}
+                    alt={recipe.title}
+                    width={400}
+                    height={300}
+                    className="h-48 w-full object-cover"
+                  />
+                  <div className="p-4">
+                    <h2 className="text-lg font-semibold">{recipe.title}</h2>
+                    <p className="text-sm text-gray-600">{recipe.overview}</p>
+                    <p className="mt-2 text-sm text-gray-500">
+                      Prep: {recipe.prepMinutes} min | Cook:{" "}
+                      {recipe.cookMinutes} min
+                    </p>
+                  </div>
+                </Link>
               </li>
             ))}
           </ul>
