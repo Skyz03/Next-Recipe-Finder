@@ -27,8 +27,10 @@ function Header() {
 
   return (
     <header
-      className={`sticky top-0 z-50 w-full border-b bg-white transition-shadow duration-300 ${
-        isScrolled ? "shadow-md" : "shadow-sm"
+      className={`sticky top-0 z-50 w-full transition-all duration-300 ${
+        isScrolled
+          ? "border-b border-white/20 bg-white/70 shadow-md backdrop-blur-lg"
+          : "border-b border-white/10 bg-white/40 shadow-sm backdrop-blur-sm"
       }`}
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6 sm:py-4">

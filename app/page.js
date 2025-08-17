@@ -44,7 +44,7 @@ export default function Home() {
   const socials = ["instagram", "bluesky", "tiktok"];
 
   return (
-    <main className="flex min-h-screen flex-col bg-green-50 text-green-900">
+    <main className="flex min-h-screen flex-col bg-gradient-to-b from-green-50 to-white text-green-900">
       <Header
         menuOpen={menuOpen}
         setMenuOpen={setMenuOpen}
@@ -147,7 +147,7 @@ export default function Home() {
 
       {/* CTA */}
       <section className="mt-10 px-4 py-12 sm:py-16 sm:text-center">
-        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl bg-green-200 p-8 shadow-lg sm:p-12">
+        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl bg-green-200 p-8 sm:p-12">
           {/* Overlay */}
           <div className="absolute inset-0 z-0 bg-white/80 backdrop-blur-sm"></div>
 
@@ -179,7 +179,7 @@ export default function Home() {
       </section>
 
       {/* Footer */}
-      <footer className="border-t border-gray-100 py-6 text-center md:text-left">
+      <footer className="py-6 text-center md:text-left">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 sm:flex-row sm:px-6">
           <div className="flex gap-4">
             {socials.map((icon) => (
