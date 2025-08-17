@@ -52,7 +52,7 @@ export default function Home() {
       />
 
       {/* Hero */}
-      <section className="grid place-items-start bg-gradient-to-b from-green-600/15 to-white px-4 py-12 sm:px-20 sm:py-16 sm:text-center">
+      <section className="grid place-items-start px-4 py-12 sm:px-20 sm:py-16 sm:text-center">
         <div className="mx-auto max-w-lg text-left sm:text-center">
           <h1 className="mb-4 text-3xl leading-tight font-extrabold text-green-900 sm:mb-6 sm:text-4xl">
             Healthy meals, zero fuss
@@ -72,18 +72,18 @@ export default function Home() {
         <Image
           src="/pattern-squiggle-1.svg"
           alt=""
-          width={1600}
+          width={1929}
           height={1200}
           className="absolute inset-0 -top-4 z-0 object-cover opacity-100 sm:-top-7"
           priority
         />
-        <div className="relative z-10 grid place-items-center rounded-2xl border-4 border-white">
+        <div className="relative z-10 grid place-items-center">
           <Image
             src="/image-home-hero-large.webp"
             alt="A delicious spread of healthy dishes"
-            width={1200}
+            width={1600}
             height={1000}
-            className="rounded-2xl shadow-xl sm:shadow-2xl"
+            className="rounded-2xl border-4 border-white shadow-xl sm:shadow-2xl"
             priority
           />
         </div>
@@ -92,7 +92,7 @@ export default function Home() {
       {/* Features */}
       <section
         id="about"
-        className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16 sm:text-center"
+        className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 sm:text-center"
       >
         <h2 className="mb-8 text-3xl font-extrabold sm:mb-12 sm:text-4xl">
           What you'll get
@@ -101,7 +101,7 @@ export default function Home() {
           {features.map(({ icon, title, text }) => (
             <article
               key={title}
-              className="rounded-xl border border-gray-100 bg-white p-6 shadow-sm transition-shadow hover:shadow-lg sm:p-8"
+              className="rounded-xl border border-gray-100 p-6 transition-shadow ease-in hover:shadow-lg sm:p-8"
             >
               <img
                 src={icon}
@@ -118,7 +118,7 @@ export default function Home() {
       </section>
 
       {/* About */}
-      <section className="mx-auto flex max-w-5xl flex-col items-start gap-8 px-4 py-12 sm:px-6 sm:py-16 md:flex-row md:gap-12">
+      <section className="mx-auto flex max-w-7xl flex-col items-start gap-8 px-4 py-12 sm:px-6 sm:py-16 md:flex-row md:gap-12">
         <div className="flex-1">
           <h2 className="mb-4 text-3xl font-extrabold sm:mb-6 sm:text-4xl">
             Built for real life
@@ -135,9 +135,10 @@ export default function Home() {
         </div>
         <div className="relative h-56 w-full flex-1 sm:h-64 md:h-80">
           <Image
-            src="/image-home-hero-small.webp"
+            src="/image-home-real-life-large.webp"
             alt="A delicious spread of healthy dishes"
-            fill
+            width={1000}
+            height={1000}
             className="rounded-2xl object-cover shadow-lg sm:shadow-xl"
             priority
           />
@@ -145,14 +146,24 @@ export default function Home() {
       </section>
 
       {/* CTA */}
-      <section className="px-4 py-12 sm:py-16 sm:text-center">
-        <div
-          className="relative mx-auto max-w-4xl overflow-hidden rounded-3xl bg-cover bg-center p-8 shadow-lg sm:p-12"
-          style={{
-            backgroundImage: "url('/image-about-beyond-the-plate-small.webp')",
-          }}
-        >
+      <section className="mt-10 px-4 py-12 sm:py-16 sm:text-center">
+        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl bg-green-200 p-8 shadow-lg sm:p-12">
+          {/* Overlay */}
           <div className="absolute inset-0 z-0 bg-white/80 backdrop-blur-sm"></div>
+
+          {/* Decorative fork & knife (larger, faded) */}
+          <img
+            src="/pattern-fork.svg"
+            alt=""
+            className="absolute top-1/2 -left-16 w-40 -translate-y-1/2 opacity-40 sm:w-56 lg:w-60"
+          />
+          <img
+            src="/pattern-knife.svg"
+            alt=""
+            className="absolute top-1/2 -right-16 w-40 -translate-y-1/2 opacity-40 sm:w-56 lg:w-60"
+          />
+
+          {/* Content */}
           <div className="relative z-10">
             <h2 className="mb-4 text-3xl font-extrabold sm:mb-6 sm:text-4xl">
               Ready to cook smarter?
