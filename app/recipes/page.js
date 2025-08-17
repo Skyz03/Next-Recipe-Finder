@@ -3,6 +3,7 @@ import { useState } from "react";
 import recipesData from "../../data.json";
 import Image from "next/image";
 import Link from "next/link";
+import Header from "@/components/Header";
 
 export default function RecipesPage() {
   const [searchTerm, setSearchTerm] = useState("");
@@ -24,7 +25,10 @@ export default function RecipesPage() {
   });
 
   return (
-    <main className="flex min-h-screen flex-col bg-green-50 p-6 text-green-900">
+    <main className="flex min-h-screen flex-col bg-green-50 text-green-900">
+      <Header />
+      {/* Header */}
+
       {/* Hero */}
       <section className="mb-8">
         <h1 className="mb-2 text-3xl font-extrabold text-green-900">
