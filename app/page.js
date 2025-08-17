@@ -7,18 +7,12 @@ export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
-  // Close mobile menu when window is resized to desktop
+  // Handle menu close on resize & header shadow on scroll
   useEffect(() => {
     const handleResize = () => {
-      if (window.innerWidth >= 768) {
-        setMenuOpen(false);
-      }
+      if (window.innerWidth >= 768) setMenuOpen(false);
     };
-
-    // Track scroll position for header shadow
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 10);
-    };
+    const handleScroll = () => setIsScrolled(window.scrollY > 10);
 
     window.addEventListener("resize", handleResize);
     window.addEventListener("scroll", handleScroll);
@@ -29,28 +23,41 @@ export default function Home() {
     };
   }, []);
 
+  const features = [
+    {
+      icon: "/icon-whole-food-recipes.svg",
+      title: "Whole-food recipes",
+      text: "Each dish uses everyday, unprocessed ingredients.",
+    },
+    {
+      icon: "/icon-minimum-fuss.svg",
+      title: "Minimum fuss",
+      text: "All recipes are designed to make eating healthy quick and easy.",
+    },
+    {
+      icon: "/icon-search-in-seconds.svg",
+      title: "Search in seconds",
+      text: "Filter by name or ingredient and jump straight to the recipe you need.",
+    },
+  ];
+
+  const socials = ["instagram", "bluesky", "tiktok"];
+
   return (
     <main className="flex min-h-screen flex-col bg-green-50 text-green-900">
-      {/* Header */}
       <Header
         menuOpen={menuOpen}
         setMenuOpen={setMenuOpen}
         isScrolled={isScrolled}
       />
 
-      {/* Hero Section - Fixed gradient direction */}
-      <section
-        className="grid place-items-start px-4 py-12 sm:px-20 sm:py-16 sm:text-center"
-        style={{
-          background:
-            "linear-gradient(to bottom, rgba(22, 163, 74, 0.15), rgba(255, 255, 255, 1))",
-        }}
-      >
+      {/* Hero */}
+      <section className="grid place-items-start bg-gradient-to-b from-green-600/15 to-white px-4 py-12 sm:px-20 sm:py-16 sm:text-center">
         <div className="mx-auto max-w-lg text-left sm:text-center">
           <h1 className="mb-4 text-3xl leading-tight font-extrabold text-green-900 sm:mb-6 sm:text-4xl">
             Healthy meals, zero fuss
           </h1>
-          <p className="mb-6 text-lg text-green-900 sm:mb-10 sm:text-xl">
+          <p className="mb-6 text-lg sm:mb-10 sm:text-xl">
             Discover eight quick, whole-food recipes you can cook tonight — no
             processed junk, no guesswork.
           </p>
@@ -62,18 +69,14 @@ export default function Home() {
 
       {/* Hero Image */}
       <section className="relative w-full px-4 py-8 sm:px-6 sm:py-12">
-        <div className="absolute inset-0 -top-4 z-0 opacity-100 sm:-top-7">
-          <Image
-            src="/pattern-squiggle-1.svg"
-            alt=""
-            width={1600}
-            height={1200}
-            layout="responsive"
-            quality={100}
-            priority
-            className="object-cover"
-          />
-        </div>
+        <Image
+          src="/pattern-squiggle-1.svg"
+          alt=""
+          width={1600}
+          height={1200}
+          className="absolute inset-0 -top-4 z-0 object-cover opacity-100 sm:-top-7"
+          priority
+        />
         <div className="relative z-10 grid place-items-center rounded-2xl border-4 border-white">
           <Image
             src="/image-home-hero-large.webp"
@@ -86,32 +89,16 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Features - Darker text */}
+      {/* Features */}
       <section
         id="about"
-        className="mx-auto max-w-5xl px-4 py-12 text-left sm:px-6 sm:py-16 sm:text-center"
+        className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16 sm:text-center"
       >
-        <h2 className="mb-8 text-3xl font-extrabold text-green-900 sm:mb-12 sm:text-4xl">
+        <h2 className="mb-8 text-3xl font-extrabold sm:mb-12 sm:text-4xl">
           What you'll get
         </h2>
         <div className="grid gap-8 sm:grid-cols-3 sm:gap-12">
-          {[
-            {
-              icon: "/icon-whole-food-recipes.svg",
-              title: "Whole-food recipes",
-              text: "Each dish uses everyday, unprocessed ingredients.",
-            },
-            {
-              icon: "/icon-minimum-fuss.svg",
-              title: "Minimum fuss",
-              text: "All recipes are designed to make eating healthy quick and easy.",
-            },
-            {
-              icon: "/icon-search-in-seconds.svg",
-              title: "Search in seconds",
-              text: "Filter by name or ingredient and jump straight to the recipe you need.",
-            },
-          ].map(({ icon, title, text }) => (
+          {features.map(({ icon, title, text }) => (
             <article
               key={title}
               className="rounded-xl border border-gray-100 bg-white p-6 shadow-sm transition-shadow hover:shadow-lg sm:p-8"
@@ -121,27 +108,27 @@ export default function Home() {
                 alt={title}
                 className="h-14 w-14 rounded-2xl bg-white p-3 sm:h-16 sm:w-16"
               />
-              <h3 className="mt-4 mb-2 text-xl font-semibold text-green-900 sm:mt-6 sm:mb-3 sm:text-2xl">
+              <h3 className="mt-4 mb-2 text-xl font-semibold sm:mt-6 sm:mb-3 sm:text-2xl">
                 {title}
               </h3>
-              <p className="text-lg text-green-900 sm:text-xl">{text}</p>
+              <p className="text-lg sm:text-xl">{text}</p>
             </article>
           ))}
         </div>
       </section>
 
-      {/* About Section - Larger fonts */}
-      <section className="mx-auto flex max-w-5xl flex-col items-start gap-8 px-4 py-12 text-left sm:px-6 sm:py-16 md:flex-row md:gap-12">
+      {/* About */}
+      <section className="mx-auto flex max-w-5xl flex-col items-start gap-8 px-4 py-12 sm:px-6 sm:py-16 md:flex-row md:gap-12">
         <div className="flex-1">
-          <h2 className="mb-4 text-3xl font-extrabold text-green-900 sm:mb-6 sm:text-4xl">
+          <h2 className="mb-4 text-3xl font-extrabold sm:mb-6 sm:text-4xl">
             Built for real life
           </h2>
-          <p className="mb-3 text-lg text-green-900 sm:mb-5 sm:text-xl">
+          <p className="mb-3 text-lg sm:mb-5 sm:text-xl">
             Cooking shouldn't be complicated. These recipes come in under 30
             minutes of active time, fit busy schedules, and taste good enough to
             repeat.
           </p>
-          <p className="text-lg text-green-900 sm:text-xl">
+          <p className="text-lg sm:text-xl">
             Whether you're new to the kitchen or just need fresh ideas, we've
             got you covered.
           </p>
@@ -150,30 +137,27 @@ export default function Home() {
           <Image
             src="/image-home-hero-small.webp"
             alt="A delicious spread of healthy dishes"
-            layout="fill"
-            objectFit="cover"
-            className="rounded-2xl shadow-lg sm:shadow-xl"
+            fill
+            className="rounded-2xl object-cover shadow-lg sm:shadow-xl"
             priority
           />
         </div>
       </section>
 
-      {/* Call-to-Action */}
-      <section className="px-4 py-12 text-left sm:py-16 sm:text-center">
+      {/* CTA */}
+      <section className="px-4 py-12 sm:py-16 sm:text-center">
         <div
-          className="relative mx-auto max-w-4xl overflow-hidden rounded-3xl p-8 shadow-lg sm:p-12"
+          className="relative mx-auto max-w-4xl overflow-hidden rounded-3xl bg-cover bg-center p-8 shadow-lg sm:p-12"
           style={{
             backgroundImage: "url('/image-about-beyond-the-plate-small.webp')",
-            backgroundSize: "cover",
-            backgroundPosition: "center",
           }}
         >
           <div className="absolute inset-0 z-0 bg-white/80 backdrop-blur-sm"></div>
           <div className="relative z-10">
-            <h2 className="mb-4 text-3xl font-extrabold text-green-900 sm:mb-6 sm:text-4xl">
+            <h2 className="mb-4 text-3xl font-extrabold sm:mb-6 sm:text-4xl">
               Ready to cook smarter?
             </h2>
-            <p className="mb-6 text-lg text-green-900 sm:mb-10 sm:text-xl">
+            <p className="mb-6 text-lg sm:mb-10 sm:text-xl">
               Hit the button, pick a recipe, and get dinner on the table — fast.
             </p>
             <button className="rounded-full bg-green-800 px-6 py-3 text-lg font-semibold text-white shadow hover:bg-green-700 sm:text-xl">
@@ -187,7 +171,7 @@ export default function Home() {
       <footer className="border-t border-gray-100 py-6 text-center md:text-left">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 sm:flex-row sm:px-6">
           <div className="flex gap-4">
-            {["instagram", "bluesky", "tiktok"].map((icon) => (
+            {socials.map((icon) => (
               <img
                 key={icon}
                 src={`icon-${icon}.svg`}
@@ -196,9 +180,7 @@ export default function Home() {
               />
             ))}
           </div>
-          <p className="text-base font-medium text-green-900">
-            Made with ❤️ and 🥑
-          </p>
+          <p className="text-base font-medium">Made with ❤️ and 🥑</p>
         </div>
       </footer>
     </main>

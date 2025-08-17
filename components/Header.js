@@ -33,7 +33,7 @@ function Header() {
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6 sm:py-4">
         {/* Logo */}
-        <Image src="/logo.svg" alt="Logo" width={140} height={28} />
+        <Image src="/logo.svg" alt="Logo" width={200} height={28} />
 
         {/* Desktop Nav */}
         <nav className="hidden gap-8 text-lg font-medium md:flex">
