@@ -2,6 +2,7 @@ import Header from "@/components/Header";
 import recipesData from "../../../data.json";
 import Image from "next/image";
 import Link from "next/link";
+import Footer from "@/components/Footer";
 
 export default function RecipeDetail({ params }) {
   const recipe = recipesData.find((r) => r.slug === params.slug);
@@ -100,6 +101,7 @@ export default function RecipeDetail({ params }) {
           ))}
         </ol>
       </section>
+      <Footer />
     </main>
   );
 }

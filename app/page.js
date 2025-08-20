@@ -41,8 +41,6 @@ export default function Home() {
     },
   ];
 
-  const socials = ["instagram", "bluesky", "tiktok"];
-
   return (
     <main className="flex min-h-screen flex-col bg-gradient-to-b from-green-50 to-white text-green-900">
       <Header
@@ -177,23 +175,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
-      {/* Footer */}
-      <footer className="py-6 text-center md:text-left">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 sm:flex-row sm:px-6">
-          <div className="flex gap-4">
-            {socials.map((icon) => (
-              <img
-                key={icon}
-                src={`icon-${icon}.svg`}
-                alt={icon}
-                className="h-6 w-6 transition-opacity duration-200 hover:opacity-75 sm:h-7 sm:w-7"
-              />
-            ))}
-          </div>
-          <p className="text-base font-medium">Made with ❤️ and 🥑</p>
-        </div>
-      </footer>
     </main>
   );
 }
