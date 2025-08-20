@@ -3,6 +3,7 @@ import recipesData from "../../../data.json";
 import Image from "next/image";
 import Link from "next/link";
 import Footer from "@/components/Footer";
+import RecipeCard from "@/components/RecipeCard";
 
 export default function RecipeDetail({ params }) {
   const recipe = recipesData.find((r) => r.slug === params.slug);
@@ -101,6 +102,15 @@ export default function RecipeDetail({ params }) {
           ))}
         </ol>
       </section>
+
+      {/* Related Recipes */}
+      <section className="mt-8 px-4">
+        <h3 className="mt-4 mb-2 text-xl font-extrabold text-gray-800">
+          More recipes
+        </h3>
+        <RecipeCard recipe={recipe} />
+      </section>
+
       <Footer />
     </main>
   );
