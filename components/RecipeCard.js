@@ -3,7 +3,7 @@ import Link from "next/link";
 
 function RecipeCard({ recipe }) {
   return (
-    <div className="max-w-sm rounded-lg border border-gray-200 bg-white shadow-md transition-shadow duration-300 hover:shadow-lg">
+    <div className="rounded-lg border border-gray-200 bg-white shadow-md transition-shadow duration-300 hover:shadow-lg">
       <Image
         src={recipe.image.large.replace("./", "/")}
         alt={recipe.title}
@@ -33,7 +33,7 @@ function RecipeCard({ recipe }) {
 
         <Link
           href={`/recipe/${recipe.slug}`}
-          className="mt-4 block rounded-md bg-green-700 p-4 text-center font-semibold text-white transition-colors duration-200 hover:bg-green-600 hover:underline"
+          className="mt-4 block rounded-full bg-green-700 p-4 text-center font-semibold text-white transition-colors duration-200 hover:bg-green-600 hover:underline"
         >
           View Recipe
         </Link>

@@ -20,7 +20,7 @@ export default function RecipeDetail({ params }) {
   }
 
   return (
-    <main className="mx-auto flex min-h-screen flex-col bg-white sm:flex-row">
+    <main className="mx-auto flex min-h-screen flex-col bg-white lg:flex-row">
       {/* Breadcrumb */}
       <Header />
 
@@ -104,13 +104,12 @@ export default function RecipeDetail({ params }) {
       </section>
 
       {/* Related Recipes */}
-      {/* Related Recipes */}
-      <section className="mt-8 px-4">
+      <section className="mx-auto mt-8 w-full px-4">
         <h3 className="mt-4 mb-2 text-xl font-extrabold text-gray-800">
           More recipes
         </h3>
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid w-full gap-4 lg:grid-cols-3">
           {recipesData
             .filter((r) => r.slug !== recipe.slug) // exclude the current recipe
             .map((r) => (
