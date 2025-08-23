@@ -104,11 +104,19 @@ export default function RecipeDetail({ params }) {
       </section>
 
       {/* Related Recipes */}
+      {/* Related Recipes */}
       <section className="mt-8 px-4">
         <h3 className="mt-4 mb-2 text-xl font-extrabold text-gray-800">
           More recipes
         </h3>
-        <RecipeCard recipe={recipe} />
+
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {recipesData
+            .filter((r) => r.slug !== recipe.slug) // exclude the current recipe
+            .map((r) => (
+              <RecipeCard key={r.slug} recipe={r} />
+            ))}
+        </div>
       </section>
 
       <Footer />
