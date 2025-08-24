@@ -33,7 +33,7 @@ function Header() {
           : "border-b border-white/10 bg-white/40 shadow-sm backdrop-blur-sm"
       }`}
     >
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6 sm:py-4">
+      <div className="mx-auto flex items-center justify-between px-4 py-3 sm:px-6 sm:py-4">
         {/* Logo */}
         <Image src="/logo.svg" alt="Logo" width={200} height={28} />
 
