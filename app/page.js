@@ -73,7 +73,7 @@ export default function Home() {
         className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 sm:text-center"
       >
         <h2 className="mb-8 text-3xl font-extrabold sm:mb-12 sm:text-4xl">
-          What you'll get
+          What you will get
         </h2>
         <div className="grid gap-8 sm:grid-cols-3 sm:gap-12">
           {features.map(({ icon, title, text }) => (
@@ -102,12 +102,12 @@ export default function Home() {
             Built for real life
           </h2>
           <p className="mb-3 text-lg sm:mb-5 sm:text-xl">
-            Cooking shouldn't be complicated. These recipes come in under 30
+            Cooking should not be complicated. These recipes come in under 30
             minutes of active time, fit busy schedules, and taste good enough to
             repeat.
           </p>
           <p className="text-lg sm:text-xl">
-            Whether you're new to the kitchen or just need fresh ideas, we've
+            Whether you are new to the kitchen or just need fresh ideas, we have
             got you covered.
           </p>
         </div>
