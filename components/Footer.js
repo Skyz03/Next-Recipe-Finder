@@ -2,7 +2,7 @@ const socials = ["instagram", "bluesky", "tiktok"];
 
 function Footer() {
   return (
-    <footer className="mt-12 text-center md:text-left">
+    <footer className="py-12 text-center md:text-left">
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 sm:flex-row sm:px-6">
         <div className="flex gap-4">
           {socials.map((icon) => (
