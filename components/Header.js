@@ -3,7 +3,7 @@ import Image from "next/image";
 import { useState, useEffect } from "react";
 
 // ✅ Shared navigation items
-const NAV_ITEMS = ["Home", "About", "Recipes"];
+const NAV_ITEMS = ["Home", "Recipes"];
 
 /* ------------------ Header ------------------ */
 function Header() {

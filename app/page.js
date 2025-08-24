@@ -2,6 +2,7 @@
 import Image from "next/image";
 import { useState, useEffect } from "react";
 import Header from "@/components/Header";
+import HeroImage from "@/components/HeroImage";
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -64,28 +65,7 @@ export default function Home() {
           </button>
         </div>
       </section>
-
-      {/* Hero Image */}
-      <section className="relative w-full px-4 py-8 sm:px-6 sm:py-12">
-        <Image
-          src="/pattern-squiggle-1.svg"
-          alt=""
-          width={1929}
-          height={1200}
-          className="absolute inset-0 -top-4 z-0 object-cover opacity-100 sm:-top-7"
-          priority
-        />
-        <div className="relative z-10 grid place-items-center">
-          <Image
-            src="/image-home-hero-large.webp"
-            alt="A delicious spread of healthy dishes"
-            width={1600}
-            height={1000}
-            className="rounded-2xl border-4 border-white shadow-xl sm:shadow-2xl"
-            priority
-          />
-        </div>
-      </section>
+      <HeroImage />
 
       {/* Features */}
       <section
@@ -149,16 +129,16 @@ export default function Home() {
           {/* Overlay */}
           <div className="absolute inset-0 z-0 bg-white/80 backdrop-blur-sm"></div>
 
-          {/* Decorative fork & knife (larger, faded) */}
+          {/* Decorative fork & knife (animated) */}
           <img
             src="/pattern-fork.svg"
             alt=""
-            className="absolute top-1/2 -left-16 w-40 -translate-y-1/2 opacity-40 sm:w-56 lg:w-60"
+            className="animate-float absolute top-1/2 -left-16 w-40 -translate-y-1/2 opacity-40 sm:w-56 lg:w-60"
           />
           <img
             src="/pattern-knife.svg"
             alt=""
-            className="absolute top-1/2 -right-16 w-40 -translate-y-1/2 opacity-40 sm:w-56 lg:w-60"
+            className="animate-float-reverse absolute top-1/2 -right-16 w-40 -translate-y-1/2 opacity-40 sm:w-56 lg:w-60"
           />
 
           {/* Content */}
@@ -174,6 +154,34 @@ export default function Home() {
             </button>
           </div>
         </div>
+
+        {/* Custom animations */}
+        <style jsx>{`
+          @keyframes float {
+            0%,
+            100% {
+              transform: translateY(-5%) rotate(-2deg);
+            }
+            50% {
+              transform: translateY(5%) rotate(2deg);
+            }
+          }
+          @keyframes float-reverse {
+            0%,
+            100% {
+              transform: translateY(5%) rotate(2deg);
+            }
+            50% {
+              transform: translateY(-5%) rotate(-2deg);
+            }
+          }
+          .animate-float {
+            animation: float 3s ease-in-out infinite;
+          }
+          .animate-float-reverse {
+            animation: float-reverse 3s ease-in-out infinite;
+          }
+        `}</style>
       </section>
     </main>
   );
