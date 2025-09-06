@@ -1,4 +1,4 @@
-Thi is a [Next.js](https://nextjs.org) projec bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+Thi is a [Next.js](https://nextjs.org) projec bootstrapp with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
 
 ## Getting Start
 
